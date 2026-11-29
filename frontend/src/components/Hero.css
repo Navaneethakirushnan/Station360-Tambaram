@@ -1,0 +1,107 @@
+
+/* Station360 Hero Section */
+
+.hero {
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  padding: 80px 7%;
+  background: linear-gradient(
+    120deg,
+    #10243B,
+    #183B5B,
+    #245477
+  );
+  color: white;
+}
+
+.hero-content {
+  max-width: 850px;
+}
+
+/* Tagline */
+
+.hero-tagline {
+  color: #38BDF8;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+/* Main Heading */
+
+.hero h1 {
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.15;
+  font-weight: 750;
+  margin-bottom: 24px;
+}
+
+.hero h1 span {
+  color: #38BDF8;
+}
+
+/* Description */
+
+.hero-description {
+  max-width: 650px;
+  color: #CBD5E1;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+/* Search Bar */
+
+.hero-search {
+  display: flex;
+  max-width: 600px;
+  background: white;
+  padding: 6px;
+  border-radius: 10px;
+  gap: 8px;
+}
+
+.hero-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 14px;
+  font-size: 15px;
+  color: #1E293B;
+}
+
+.hero-search button {
+  border: none;
+  background: #0284C7;
+  color: white;
+  padding: 14px 25px;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.hero-search button:hover {
+  background: #0369A1;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 450px;
+    padding: 60px 6%;
+  }
+
+  .hero-search {
+    flex-direction: column;
+  }
+
+  .hero-search button {
+    width: 100%;
+  }
+}

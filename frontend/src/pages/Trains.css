@@ -1,0 +1,72 @@
+/* Train Information Section */
+
+.trains {
+  padding: 80px 7%;
+  background-color: #FFFFFF;
+}
+
+.trains-heading {
+  margin-bottom: 35px;
+}
+
+.trains-heading h2 {
+  font-size: 32px;
+  color: #10243B;
+  margin-bottom: 12px;
+}
+
+.trains-heading p {
+  color: #64748B;
+  font-size: 16px;
+  line-height: 1.6;
+}
+/* Train Search */
+
+.train-search {
+  display: flex;
+  max-width: 650px;
+  background-color: #F1F5F9;
+  padding: 8px;
+  border-radius: 10px;
+  gap: 10px;
+  border: 1px solid #E2E8F0;
+}
+
+.train-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 14px;
+  font-size: 15px;
+  color: #1E293B;
+}
+
+.train-search button {
+  border: none;
+  background-color: #0284C7;
+  color: white;
+  padding: 14px 24px;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.train-search button:hover {
+  background-color: #0369A1;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+  .train-search {
+    flex-direction: column;
+  }
+
+  .train-search button {
+    width: 100%;
+  }
+}

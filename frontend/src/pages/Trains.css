@@ -70,3 +70,139 @@
     width: 100%;
   }
 }
+/* Train List */
+
+.train-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-top: 40px;
+}
+
+/* Individual Train Card */
+
+.train-card {
+  background-color: #FFFFFF;
+  padding: 25px;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.train-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(15, 35, 60, 0.10);
+}
+
+/* Train Name */
+
+.train-card h3 {
+  font-size: 21px;
+  color: #10243B;
+  margin-bottom: 15px;
+}
+
+/* Train Details */
+
+.train-card p {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.9;
+}
+
+/* Responsive Design */
+
+@media (max-width: 700px) {
+  .train-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Train Card Header */
+
+.train-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.train-card-header h3 {
+  font-size: 19px;
+  color: #10243B;
+  margin: 0;
+}
+
+.train-card-header span {
+  background-color: #E0F2FE;
+  color: #0369A1;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Route Information */
+
+.train-route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.train-route small,
+.train-schedule small {
+  display: block;
+  color: #94A3B8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.train-route h4 {
+  color: #1E293B;
+  font-size: 15px;
+}
+
+.route-arrow {
+  color: #0284C7;
+  font-size: 25px;
+}
+
+/* Schedule Information */
+
+.train-schedule {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 20px;
+}
+
+.train-schedule p {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 450px) {
+  .train-schedule {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .train-card-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

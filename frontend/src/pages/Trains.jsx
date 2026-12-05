@@ -1,8 +1,13 @@
-
+import { useState } from 'react';
 import './Trains.css';
 import train from '../data/train';
 
 function Trains() {
+  const [searchTerm, setSearchTerm] = useState('');
+  const filteredTrains = train.filter((item) =>
+  item.trainName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+  item.trainNumber.toLowerCase().includes(searchTerm.toLowerCase())
+);
   return (
     <section className="trains">
 
@@ -20,9 +25,11 @@ function Trains() {
       <div className="train-search">
 
         <input
-          type="text"
-          placeholder="Enter train name or train number..."
-        />
+  type="text"
+  placeholder="Enter train name or train number..."
+  value={searchTerm}
+  onChange={(e) => setSearchTerm(e.target.value)}
+/>
 
         <button type="button">
           Search Trains
@@ -32,8 +39,13 @@ function Trains() {
 
       {/* Train List */}
       <div className="train-list">
+         {filteredTrains.length === 0 && (
+    <p className="no-trains">
+      No trains found. Please try another train name or number.
+    </p>
+  )}
 
-        {train.map((item) => (
+        {filteredTrains.map((item) => (
           <div className="train-card" key={item.id}>
 
             {/* Train Header */}

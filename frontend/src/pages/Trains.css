@@ -206,3 +206,11 @@
     flex-direction: column;
   }
 }
+/* No Trains Found Message */
+.no-trains {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #64748B;
+  font-size: 15px;
+  padding: 30px 15px;
+}

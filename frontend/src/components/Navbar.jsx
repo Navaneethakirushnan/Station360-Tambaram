@@ -19,19 +19,31 @@ function Navbar() {
         </li>
 
         <li>
-          <a href="/#platforms">Platforms</a>
+          <Link to="/platforms">Platforms</Link>
         </li>
 
         <li>
-          <a href="/#facilities">Facilities</a>
+          <Link to="/facilities">Facilities</Link>
         </li>
 
         <li>
-          <a href="/#routes">Routes</a>
+          <Link to="/routes">Routes</Link>
         </li>
 
         <li>
-          <a href="/#about">About</a>
+          <Link to="/announcements">Announcements</Link>
+        </li>
+
+        <li>
+          <Link to="/nearby-services">Nearby Services</Link>
+        </li>
+
+        <li>
+          <Link to="/emergency">Emergency</Link>
+        </li>
+
+        <li>
+          <Link to="/about">About</Link>
         </li>
       </ul>
     </nav>

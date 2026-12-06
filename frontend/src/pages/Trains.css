@@ -77,6 +77,7 @@
   grid-template-columns: repeat(2, 1fr);
   gap: 25px;
   margin-top: 40px;
+  align-items: start;
 }
 
 /* Individual Train Card */
@@ -213,4 +214,167 @@
   color: #64748B;
   font-size: 15px;
   padding: 30px 15px;
+}
+
+/* View Details Button */
+.view-details-btn {
+  margin-top: 20px;
+  padding: 10px 18px;
+  background-color: #E0F2FE;
+  color: #0369A1;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.view-details-btn:hover {
+  background-color: #BAE6FD;
+}
+
+/* Expanded Train Details */
+.train-extra-details {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+}
+
+.train-extra-details h4 {
+  color: #10243B;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+/* Individual Extra Details */
+.extra-detail {
+  margin-bottom: 18px;
+}
+
+.extra-detail:last-child {
+  margin-bottom: 0;
+}
+
+.extra-detail small {
+  display: block;
+  color: #94A3B8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.extra-detail p {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.extra-detail ul {
+  padding-left: 20px;
+  color: #334155;
+}
+
+.extra-detail li {
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+/* Train Route Timeline */
+.train-route-timeline {
+  position: relative;
+  margin-top: 18px;
+  padding-left: 8px;
+}
+
+/* Individual Route Stop */
+.route-stop {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  position: relative;
+  padding-bottom: 22px;
+}
+
+/* Vertical Connecting Line */
+.route-stop:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 13px;
+  height: calc(100% - 13px);
+  width: 2px;
+  background-color: #CBD5E1;
+}
+
+/* Route Dots */
+.route-dot {
+  width: 12px;
+  height: 12px;
+  min-width: 12px;
+  border-radius: 50%;
+  background-color: #94A3B8;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 2px #CBD5E1;
+  position: relative;
+  z-index: 1;
+  margin-top: 3px;
+}
+
+.start-dot {
+  background-color: #16A34A;
+  box-shadow: 0 0 0 2px #BBF7D0;
+}
+
+.end-dot {
+  background-color: #DC2626;
+  box-shadow: 0 0 0 2px #FECACA;
+}
+
+/* Station Names */
+.route-stop h5 {
+  color: #1E293B;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.route-stop p {
+  color: #64748B;
+  font-size: 12px;
+  margin-top: 5px;
+}
+.train-filter {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.train-filter label {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.train-filter select {
+  padding: 9px 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  background-color: #FFFFFF;
+  color: #334155;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .train-filter {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
 }

@@ -1,18 +1,38 @@
 
+import './Navbar.css';
+import { Link } from 'react-router-dom';
+
 function Navbar() {
   return (
     <nav>
       <div className="logo">
-        Station360
+        <Link to="/">Station360</Link>
       </div>
 
       <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#trains">Trains</a></li>
-        <li><a href="#platforms">Platforms</a></li>
-        <li><a href="#facilities">Facilities</a></li>
-        <li><a href="#routes">Routes</a></li>
-        <li><a href="#about">About</a></li>
+        <li>
+          <Link to="/">Home</Link>
+        </li>
+
+        <li>
+          <Link to="/trains">Trains</Link>
+        </li>
+
+        <li>
+          <a href="/#platforms">Platforms</a>
+        </li>
+
+        <li>
+          <a href="/#facilities">Facilities</a>
+        </li>
+
+        <li>
+          <a href="/#routes">Routes</a>
+        </li>
+
+        <li>
+          <a href="/#about">About</a>
+        </li>
       </ul>
     </nav>
   );

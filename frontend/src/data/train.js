@@ -1,35 +1,57 @@
 const train = [
   {
     id: 1,
-    trainNumber: "DEMO-001",
-    trainName: "Sample Express",
+    trainNumber: "12693",
+    trainName: "PearlCity SuperFast Express",
     source: "Tambaram",
-    destination: "Demo Destination A",
-    departure: "09:30 AM",
-    arrival: "01:30 PM",
-    platform: "Demo Platform 1"
+    destination: "Tuticorin",
+    departure: "7.45 PM",
+    arrival: "6.00 AM",
+    platform: "Platform 8",
+    journeyDuration: "10 hours",
+    intermediateStations: [
+      "Vilupuram Jn",
+      "Trichy Jn",
+      "Madurai Jn"
+    ],
+    runningDays: ["Monday", "Tuesday",  "Wednesday", "Thursday", "Friday", "Sunday"]
   },
 
   {
     id: 2,
-    trainNumber: "DEMO-002",
-    trainName: "Sample Passenger",
+    trainNumber: "086323",
+    trainName: "Nellai Superfast Express ",
     source: "Tambaram",
-    destination: "Demo Destination B",
-    departure: "11:00 AM",
-    arrival: "03:00 PM",
-    platform: "Demo Platform 2"
+    destination: "Tirunelveli",
+    departure: "10:00 PM",
+    arrival: "9.00 AM",
+    platform: "Platform 6",
+    journeyDuration: "11 hours",
+    intermediateStations: [
+      "Vilupuram Jn",
+      "Trichy Jn",
+      "Madurai Jn",
+      "Kovilpatti Jn"
+    ],
+    runningDays: ["Monday", "Tuesday", "Thursday", "Saturday"]
   },
 
   {
     id: 3,
-    trainNumber: "DEMO-003",
-    trainName: "Sample Superfast",
+    trainNumber: "097437",
+    trainName: " Sethu SF Express",
     source: "Tambaram",
-    destination: "Demo Destination C",
-    departure: "02:15 PM",
-    arrival: "06:15 PM",
-    platform: "Not assigned"
+    destination: "Ramanathapuram",
+    departure: "7.30 PM",
+    arrival: "06:30AM",
+    platform: "Platform 7",
+    journeyDuration: "9 hours",
+    intermediateStations: [
+      "Vilupuram Jn",
+      "Trichy Jn",
+      "Sivagangai Jn"
+    ],
+    runningDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
   }
 ];
 

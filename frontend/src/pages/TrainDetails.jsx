@@ -1,20 +1,43 @@
-import './TrainDetails.css';
+
+import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import train from '../data/train';
+import API from '../services/api';
+import './TrainDetails.css';
 
 function TrainDetails() {
   const { id } = useParams();
 
-  // Find the selected train
-  const selectedTrain = train.find(
-    (item) => item.id === Number(id)
-  );
+  const [selectedTrain, setSelectedTrain] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
-  // If train is not found
-  if (!selectedTrain) {
+  // Fetch selected train from MongoDB
+  useEffect(() => {
+    const fetchTrain = async () => {
+      try {
+        const response = await API.get(`/trains/${id}`);
+        setSelectedTrain(response.data.data);
+      } catch (err) {
+        setError('Train information could not be found.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchTrain();
+  }, [id]);
+
+  if (loading) {
+    return <section className="train-details">
+      <p>Loading train details...</p>
+    </section>;
+  }
+
+  if (error || !selectedTrain) {
     return (
-      <section>
+      <section className="train-details">
         <h2>Train Not Found</h2>
+        <p>{error}</p>
         <Link to="/trains">Back to Train Information</Link>
       </section>
     );
@@ -77,7 +100,7 @@ function TrainDetails() {
           </div>
         </div>
 
-        {selectedTrain.intermediateStations.map((station, index) => (
+        {(selectedTrain.intermediateStations || []).map((station, index) => (
           <div className="route-stop" key={index}>
             <span className="route-dot"></span>
             <div>

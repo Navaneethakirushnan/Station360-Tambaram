@@ -1,19 +1,18 @@
-
 import express from 'express';
 
 import {
-  getAllTrains,
+  getTrains,
   getTrainById,
-  addTrain,
+  createTrain,
   updateTrain,
   deleteTrain
 } from '../controllers/trainController.js';
 
 const router = express.Router();
 
-router.get('/', getAllTrains);
+router.get('/', getTrains);
 router.get('/:id', getTrainById);
-router.post('/', addTrain);
+router.post('/', createTrain);
 router.put('/:id', updateTrain);
 router.delete('/:id', deleteTrain);
 

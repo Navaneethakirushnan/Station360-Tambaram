@@ -9,11 +9,13 @@ dotenv.config();
 
 const app = express();
 
-// Middleware
-app.use(cors());
+app.use(cors({
+  origin: 'http://localhost:5173',
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
 app.use(express.json());
 
-// Welcome route
 app.get('/', (req, res) => {
   res.status(200).json({
     success: true,
@@ -23,10 +25,9 @@ app.get('/', (req, res) => {
   });
 });
 
-// Train API routes
 app.use('/api/trains', trainRoutes);
 
-// Handle unknown routes
+// Handle unknown API routes
 app.use((req, res) => {
   res.status(404).json({
     success: false,
@@ -34,7 +35,15 @@ app.use((req, res) => {
   });
 });
 
-// Start server after database connection
+// Global error handler
+app.use((err, req, res, next) => {
+  console.error('Server Error:', err.message);
+
+  res.status(err.status || 500).json({
+    success: false,
+    message: err.message || 'Internal Server Error'
+  });
+});
 const startServer = async () => {
   try {
     await connectDB();

@@ -39,6 +39,24 @@ nav ul li a:hover {
   color: #38BDF8;
 }
 
+/* Logout Button */
+.nav-logout {
+  padding: 8px 14px;
+  border: 1px solid #38BDF8;
+  border-radius: 6px;
+  background: transparent;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-logout:hover {
+  background: #38BDF8;
+  color: #102A43;
+}
+
 /* Responsive Navbar */
 @media (max-width: 768px) {
   nav {

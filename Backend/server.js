@@ -1,3 +1,13 @@
+
+import bookingRoutes from './routes/bookingRoutes.js';
+import authRoutes from './routes/authRoutes.js';
+import emergencyContactRoutes from './routes/emergencyContactRoutes.js';
+import nearbyServiceRoutes from './routes/nearbyServiceRoutes.js';
+import announcementRoutes from './routes/announcementRoutes.js';
+import routeRoutes from './routes/routeRoutes.js';
+import facilityRoutes from './routes/facilityRoutes.js';
+import platformRoutes from './routes/platformRoutes.js';
+import stationRoutes from './routes/stationRoutes.js';
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -26,7 +36,15 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/trains', trainRoutes);
-
+app.use('/api/station', stationRoutes);
+app.use('/api/platforms', platformRoutes);
+app.use('/api/facilities', facilityRoutes);
+app.use('/api/routes', routeRoutes);
+app.use('/api/announcements', announcementRoutes);
+app.use('/api/nearby-services', nearbyServiceRoutes);
+app.use('/api/emergency-contacts', emergencyContactRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/bookings', bookingRoutes);
 // Handle unknown API routes
 app.use((req, res) => {
   res.status(404).json({

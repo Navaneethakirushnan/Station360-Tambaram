@@ -1,0 +1,118 @@
+
+.profile-page {
+  min-height: 75vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
+  background: #f5f7fb;
+}
+
+.profile-card {
+  width: 100%;
+  max-width: 500px;
+  padding: 38px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.profile-card h1 {
+  margin-bottom: 8px;
+  color: #172554;
+}
+
+.profile-subtitle {
+  margin-bottom: 28px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.profile-details {
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.profile-detail {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.profile-detail span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.profile-detail strong {
+  color: #1e293b;
+  font-size: 14px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.profile-bookings-link {
+  display: block;
+  padding: 13px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.profile-bookings-link:hover {
+  background: #1e40af;
+}
+
+.profile-logout {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dc2626;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #dc2626;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.profile-logout:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+@media (max-width: 480px) {
+  .profile-card {
+    padding: 26px 20px;
+  }
+
+  .profile-detail {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .profile-detail strong {
+    text-align: left;
+  }
+}

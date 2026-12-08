@@ -1,4 +1,4 @@
-
+import { useState } from 'react';
 import './Navbar.css';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -6,39 +6,69 @@ import { useAuth } from '../context/AuthContext';
 function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
 
   const handleLogout = () => {
+    closeMenu();
     logout();
     navigate('/login');
   };
 
   return (
-    <nav>
-      <div className="logo">
-        <Link to="/">Station360</Link>
+    <nav className="site-navbar">
+      <div className="navbar-header">
+        <div className="logo">
+          <Link to="/" onClick={closeMenu}>
+            Station360
+          </Link>
+        </div>
+
+        <button
+          type="button"
+          className="navbar-menu-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          aria-controls="navbar-links"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
 
-      <ul>
-        <li><Link to="/">Home</Link></li>
-        <li><Link to="/trains">Trains</Link></li>
-        <li><Link to="/platforms">Platforms</Link></li>
-        <li><Link to="/facilities">Facilities</Link></li>
-        <li><Link to="/routes">Routes</Link></li>
-        <li><Link to="/announcements">Announcements</Link></li>
-        <li><Link to="/nearby-services">Nearby Services</Link></li>
-        <li><Link to="/emergency">Emergency</Link></li>
-        <li><Link to="/about">About</Link></li>
+      <ul
+        id="navbar-links"
+        className={`navbar-links ${menuOpen ? 'menu-open' : ''}`}
+      >
+        <li><Link to="/" onClick={closeMenu}>Home</Link></li>
+        <li><Link to="/trains" onClick={closeMenu}>Trains</Link></li>
+        <li><Link to="/platforms" onClick={closeMenu}>Platforms</Link></li>
+        <li><Link to="/facilities" onClick={closeMenu}>Facilities</Link></li>
+        <li><Link to="/routes" onClick={closeMenu}>Routes</Link></li>
+        <li><Link to="/announcements" onClick={closeMenu}>Announcements</Link></li>
+        <li><Link to="/nearby-services" onClick={closeMenu}>Nearby Services</Link></li>
+        <li><Link to="/emergency" onClick={closeMenu}>Emergency</Link></li>
+        <li><Link to="/about" onClick={closeMenu}>About</Link></li>
 
         {isAuthenticated ? (
           <>
             {user?.role === 'admin' && (
               <li>
-                <Link to="/admin">Admin Dashboard</Link>
+                <Link to="/admin" onClick={closeMenu}>
+                  Admin Dashboard
+                </Link>
               </li>
             )}
 
             <li>
-              <Link to="/profile">My Account</Link>
+              <Link to="/profile" onClick={closeMenu}>
+                My Account
+              </Link>
             </li>
 
             <li>
@@ -53,8 +83,8 @@ function Navbar() {
           </>
         ) : (
           <>
-            <li><Link to="/login">Login</Link></li>
-            <li><Link to="/register">Register</Link></li>
+            <li><Link to="/login" onClick={closeMenu}>Login</Link></li>
+            <li><Link to="/register" onClick={closeMenu}>Register</Link></li>
           </>
         )}
       </ul>

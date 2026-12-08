@@ -1,3 +1,4 @@
+
 import express from 'express';
 
 import {
@@ -6,10 +7,15 @@ import {
   updateStation
 } from '../controllers/stationController.js';
 
+import { protect, adminOnly } from '../middleware/authMiddleware.js';
+
 const router = express.Router();
 
+// Public route
 router.get('/', getStation);
-router.post('/', createStation);
-router.put('/', updateStation);
+
+// Admin-only routes
+router.post('/', protect, adminOnly, createStation);
+router.put('/', protect, adminOnly, updateStation);
 
 export default router;

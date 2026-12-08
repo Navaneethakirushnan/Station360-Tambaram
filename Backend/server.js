@@ -1,29 +1,36 @@
 
-import bookingRoutes from './routes/bookingRoutes.js';
-import authRoutes from './routes/authRoutes.js';
-import emergencyContactRoutes from './routes/emergencyContactRoutes.js';
-import nearbyServiceRoutes from './routes/nearbyServiceRoutes.js';
-import announcementRoutes from './routes/announcementRoutes.js';
-import routeRoutes from './routes/routeRoutes.js';
-import facilityRoutes from './routes/facilityRoutes.js';
-import platformRoutes from './routes/platformRoutes.js';
-import stationRoutes from './routes/stationRoutes.js';
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 
 import connectDB from './config/db.js';
+
 import trainRoutes from './routes/trainRoutes.js';
+import stationRoutes from './routes/stationRoutes.js';
+import platformRoutes from './routes/platformRoutes.js';
+import facilityRoutes from './routes/facilityRoutes.js';
+import routeRoutes from './routes/routeRoutes.js';
+import announcementRoutes from './routes/announcementRoutes.js';
+import nearbyServiceRoutes from './routes/nearbyServiceRoutes.js';
+import emergencyContactRoutes from './routes/emergencyContactRoutes.js';
+import authRoutes from './routes/authRoutes.js';
+import bookingRoutes from './routes/bookingRoutes.js';
 
 dotenv.config();
 
 const app = express();
 
+const allowedOrigins = [
+  'http://localhost:5173',
+  process.env.CLIENT_URL
+].filter(Boolean);
+
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: allowedOrigins,
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
+
 app.use(express.json());
 
 app.get('/', (req, res) => {
@@ -45,7 +52,7 @@ app.use('/api/nearby-services', nearbyServiceRoutes);
 app.use('/api/emergency-contacts', emergencyContactRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/bookings', bookingRoutes);
-// Handle unknown API routes
+
 app.use((req, res) => {
   res.status(404).json({
     success: false,
@@ -53,7 +60,6 @@ app.use((req, res) => {
   });
 });
 
-// Global error handler
 app.use((err, req, res, next) => {
   console.error('Server Error:', err.message);
 
@@ -62,6 +68,7 @@ app.use((err, req, res, next) => {
     message: err.message || 'Internal Server Error'
   });
 });
+
 const startServer = async () => {
   try {
     await connectDB();

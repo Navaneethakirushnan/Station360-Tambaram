@@ -1,20 +1,49 @@
 
-import { useState } from 'react';
-import platforms from '../data/platforms';
+import { useEffect, useState } from 'react';
+import API from '../services/api';
 import './Platforms.css';
 
 function Platforms() {
+  const [platforms, setPlatforms] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const fetchPlatforms = async () => {
+      try {
+        const response = await API.get('/platforms');
+
+        setPlatforms(
+          Array.isArray(response.data.data) ? response.data.data : []
+        );
+      } catch (err) {
+        setError(
+          err.response?.data?.message ||
+          'Unable to load platform information.'
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPlatforms();
+  }, []);
 
   const filteredPlatforms = platforms.filter((platform) => {
+    const category = platform.usage || '';
+
     const matchesSearch =
-      platform.platformNumber.toString().includes(searchTerm.trim()) ||
-      platform.category.toLowerCase().includes(searchTerm.toLowerCase());
+      String(platform.platformNumber).includes(searchTerm.trim()) ||
+      (platform.platformName || '')
+        .toLowerCase()
+        .includes(searchTerm.toLowerCase()) ||
+      category.toLowerCase().includes(searchTerm.toLowerCase());
 
     const matchesCategory =
       selectedCategory === 'all' ||
-      platform.category === selectedCategory;
+      category.toLowerCase().includes(selectedCategory.toLowerCase());
 
     return matchesSearch && matchesCategory;
   });
@@ -23,6 +52,14 @@ function Platforms() {
     setSearchTerm('');
     setSelectedCategory('all');
   };
+
+  const suburbanCount = platforms.filter((platform) =>
+    (platform.usage || '').toLowerCase().includes('suburban')
+  ).length;
+
+  const mainlineCount = platforms.filter((platform) =>
+    (platform.usage || '').toLowerCase().includes('mainline')
+  ).length;
 
   return (
     <section className="platforms-page">
@@ -44,20 +81,12 @@ function Platforms() {
 
         <div className="platform-summary-card">
           <span>Suburban Platforms</span>
-          <h2>
-            {platforms.filter(
-              (item) => item.category === 'Suburban'
-            ).length}
-          </h2>
+          <h2>{suburbanCount}</h2>
         </div>
 
         <div className="platform-summary-card">
           <span>Mainline Platforms</span>
-          <h2>
-            {platforms.filter(
-              (item) => item.category === 'Mainline'
-            ).length}
-          </h2>
+          <h2>{mainlineCount}</h2>
         </div>
       </div>
 
@@ -84,13 +113,20 @@ function Platforms() {
       </div>
 
       <div className="platforms-grid">
-        {filteredPlatforms.length === 0 ? (
+
+        {loading ? (
+          <p className="platforms-empty">
+            Loading platform information...
+          </p>
+        ) : error ? (
+          <p className="platforms-empty">{error}</p>
+        ) : filteredPlatforms.length === 0 ? (
           <p className="platforms-empty">
             No platforms found. Try another search.
           </p>
         ) : (
           filteredPlatforms.map((platform) => (
-            <article className="platform-card" key={platform.id}>
+            <article className="platform-card" key={platform._id}>
 
               <div className="platform-card-header">
                 <div className="platform-number">
@@ -99,41 +135,43 @@ function Platforms() {
                 </div>
 
                 <span className="platform-category">
-                  {platform.category}
+                  {platform.usage || 'Usage not specified'}
                 </span>
               </div>
 
+              {platform.platformName && (
+                <h3>{platform.platformName}</h3>
+              )}
+
               <p className="platform-description">
-                {platform.description}
+                {platform.notes || 'No additional platform information available.'}
               </p>
 
               <div className="platform-card-section">
                 <h3>Facilities</h3>
 
                 <div className="platform-facilities">
-                  {platform.facilities.map((facility) => (
-                    <span key={facility}>{facility}</span>
-                  ))}
+                  {platform.facilities?.length > 0 ? (
+                    platform.facilities.map((facility, index) => (
+                      <span key={`${facility}-${index}`}>
+                        {facility}
+                      </span>
+                    ))
+                  ) : (
+                    <span>No facilities listed</span>
+                  )}
                 </div>
               </div>
 
               <div className="platform-card-section">
-                <h3>Assigned Trains</h3>
-
-                {platform.trains.length > 0 ? (
-                  platform.trains.map((train) => (
-                    <p key={train}>{train}</p>
-                  ))
-                ) : (
-                  <p className="platform-no-trains">
-                    Train assignments are not available.
-                  </p>
-                )}
+                <h3>Platform Status</h3>
+                <p>{platform.status || 'Unknown'}</p>
               </div>
 
             </article>
           ))
         )}
+
       </div>
 
     </section>
@@ -141,3 +179,4 @@ function Platforms() {
 }
 
 export default Platforms;
+

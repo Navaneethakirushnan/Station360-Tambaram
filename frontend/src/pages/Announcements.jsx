@@ -1,11 +1,47 @@
 
-import { useState } from 'react';
-import announcements from '../data/announcements';
+import { useEffect, useState } from 'react';
+import API from '../services/api';
 import './Announcements.css';
 
 function Announcements() {
+  const [announcements, setAnnouncements] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const fetchAnnouncements = async () => {
+      try {
+        const response = await API.get('/announcements');
+
+        const data = Array.isArray(response.data.data)
+          ? response.data.data
+          : [];
+
+        const now = new Date();
+
+        const activeAnnouncements = data.filter((item) => {
+          const isActive = item.status === 'Active';
+          const notExpired =
+            !item.expiresAt || new Date(item.expiresAt) >= now;
+
+          return isActive && notExpired;
+        });
+
+        setAnnouncements(activeAnnouncements);
+      } catch (err) {
+        setError(
+          err.response?.data?.message ||
+          'Unable to load announcements.'
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchAnnouncements();
+  }, []);
 
   const categories = [
     ...new Set(announcements.map((item) => item.category))
@@ -16,8 +52,8 @@ function Announcements() {
       const search = searchTerm.toLowerCase().trim();
 
       const matchesSearch =
-        item.title.toLowerCase().includes(search) ||
-        item.message.toLowerCase().includes(search);
+        (item.title || '').toLowerCase().includes(search) ||
+        (item.message || '').toLowerCase().includes(search);
 
       const matchesCategory =
         selectedCategory === 'all' ||
@@ -25,11 +61,28 @@ function Announcements() {
 
       return matchesSearch && matchesCategory;
     })
-    .sort((a, b) => new Date(b.date) - new Date(a.date));
+    .sort(
+      (a, b) =>
+        new Date(b.publishedAt || 0) -
+        new Date(a.publishedAt || 0)
+    );
 
   const handleClear = () => {
     setSearchTerm('');
     setSelectedCategory('all');
+  };
+
+  const formatDate = (date) => {
+    if (!date) return 'Date unavailable';
+
+    return new Date(date).toLocaleString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true
+    });
   };
 
   return (
@@ -57,7 +110,9 @@ function Announcements() {
           <span>Important Updates</span>
           <h2>
             {announcements.filter(
-              (item) => item.priority === 'Important'
+              (item) =>
+                item.priority === 'High' ||
+                item.priority === 'Urgent'
             ).length}
           </h2>
         </div>
@@ -99,7 +154,16 @@ function Announcements() {
       </div>
 
       <div className="announcements-list">
-        {filteredAnnouncements.length === 0 ? (
+
+        {loading ? (
+          <p className="announcements-empty">
+            Loading announcements...
+          </p>
+        ) : error ? (
+          <p className="announcements-empty">
+            {error}
+          </p>
+        ) : filteredAnnouncements.length === 0 ? (
           <p className="announcements-empty">
             No announcements found.
           </p>
@@ -107,7 +171,7 @@ function Announcements() {
           filteredAnnouncements.map((announcement) => (
             <article
               className="announcement-card"
-              key={announcement.id}
+              key={announcement._id}
             >
               <div className="announcement-card-top">
                 <span className="announcement-category">
@@ -115,9 +179,11 @@ function Announcements() {
                 </span>
 
                 <span
-                  className={`announcement-priority priority-${announcement.priority.toLowerCase()}`}
+                  className={`announcement-priority priority-${(
+                    announcement.priority || 'normal'
+                  ).toLowerCase()}`}
                 >
-                  {announcement.priority}
+                  {announcement.priority || 'Normal'}
                 </span>
               </div>
 
@@ -128,15 +194,18 @@ function Announcements() {
               </p>
 
               <div className="announcement-meta">
-                <span>{announcement.date}</span>
-                <span>{announcement.time}</span>
+                <span>
+                  {formatDate(announcement.publishedAt)}
+                </span>
               </div>
             </article>
           ))
         )}
+
       </div>
     </section>
   );
 }
 
 export default Announcements;
+

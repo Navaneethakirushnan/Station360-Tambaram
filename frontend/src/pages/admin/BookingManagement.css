@@ -1,0 +1,319 @@
+
+.booking-management-page {
+  padding: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+  color: #1e293b;
+}
+
+.booking-management-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.booking-management-label {
+  display: inline-block;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.booking-management-header h1 {
+  font-size: 30px;
+  margin: 0 0 8px;
+  color: #172554;
+}
+
+.booking-management-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+}
+
+.booking-management-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.booking-stat-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.booking-stat-card span {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.booking-stat-card strong {
+  font-size: 28px;
+  color: #1e40af;
+}
+
+.booking-management-toolbar {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.booking-management-toolbar input,
+.booking-management-toolbar select {
+  min-height: 44px;
+  padding: 10px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 14px;
+  outline: none;
+}
+
+.booking-management-toolbar input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.booking-management-toolbar input:focus,
+.booking-management-toolbar select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.booking-management-table-wrapper {
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.booking-management-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 900px;
+}
+
+.booking-management-table th,
+.booking-management-table td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.booking-management-table th {
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 700;
+}
+
+.booking-management-table td {
+  color: #334155;
+}
+
+.booking-management-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.booking-management-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.booking-management-table td strong,
+.booking-management-table td small {
+  display: block;
+}
+
+.booking-management-table td small {
+  color: #64748b;
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.booking-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.booking-status-confirmed {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.booking-status-cancelled {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.booking-view-button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.booking-view-button:hover {
+  background: #1d4ed8;
+}
+
+.booking-management-message,
+.booking-management-error {
+  padding: 24px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  color: #64748b;
+}
+
+.booking-management-error {
+  color: #b91c1c;
+}
+
+.booking-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.booking-modal {
+  width: 100%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.booking-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  background: #ffffff;
+}
+
+.booking-modal-header h2 {
+  margin: 0;
+  color: #172554;
+  font-size: 20px;
+}
+
+.booking-modal-header button {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.booking-modal-content {
+  padding: 22px 24px;
+}
+
+.booking-modal-content > p {
+  margin: 0 0 13px;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.booking-modal-content h3 {
+  margin: 24px 0 14px;
+  color: #172554;
+}
+
+.booking-passenger-detail {
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #f8fafc;
+}
+
+.booking-passenger-detail strong {
+  color: #1e40af;
+}
+
+.booking-passenger-detail p {
+  margin: 7px 0 0;
+  font-size: 13px;
+  color: #475569;
+}
+
+.booking-simulated-notice {
+  margin-top: 22px;
+  padding: 12px;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 768px) {
+  .booking-management-page {
+    padding: 20px 14px;
+  }
+
+  .booking-management-header h1 {
+    font-size: 24px;
+  }
+
+  .booking-management-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .booking-stat-card {
+    padding: 17px;
+  }
+
+  .booking-management-toolbar {
+    flex-direction: column;
+  }
+
+  .booking-management-toolbar input,
+  .booking-management-toolbar select {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .booking-modal {
+    max-height: 90vh;
+  }
+}

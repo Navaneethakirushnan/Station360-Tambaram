@@ -1,11 +1,33 @@
 
-import {
-  emergencyContacts,
-  assistanceGuides
-} from '../data/emergency';
+import { useEffect, useState } from 'react';
+import API from '../services/api';
+import { assistanceGuides } from '../data/emergency';
 import './Emergency.css';
 
 function Emergency() {
+  const [emergencyContacts, setEmergencyContacts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const fetchEmergencyContacts = async () => {
+      try {
+        const response = await API.get('/emergency-contacts');
+
+        setEmergencyContacts(response.data.data || []);
+      } catch (err) {
+        setError(
+          err.response?.data?.message ||
+          'Unable to load emergency contacts. Please try again later.'
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchEmergencyContacts();
+  }, []);
+
   return (
     <section className="emergency-page">
 
@@ -39,27 +61,39 @@ function Emergency() {
         <p>Keep these contact details accessible during your journey.</p>
       </div>
 
-      <div className="emergency-contacts-grid">
-        {emergencyContacts.map((contact) => (
-          <article className="emergency-contact-card" key={contact.id}>
-            <span className="emergency-contact-category">
-              {contact.category}
-            </span>
+      {loading ? (
+        <p>Loading emergency contacts...</p>
+      ) : error ? (
+        <p className="error-message">{error}</p>
+      ) : emergencyContacts.length === 0 ? (
+        <p>No emergency contacts have been added yet.</p>
+      ) : (
+        <div className="emergency-contacts-grid">
+          {emergencyContacts.map((contact) => (
+            <article className="emergency-contact-card" key={contact._id}>
+              <span className="emergency-contact-category">
+                {contact.category}
+              </span>
 
-            <h3>{contact.name}</h3>
+              <h3>{contact.name}</h3>
 
-            <div className="emergency-contact-number">
-              {contact.number}
-            </div>
+              <div className="emergency-contact-number">
+                {contact.phoneNumber}
+              </div>
 
-            <p>{contact.description}</p>
+              <p>{contact.description}</p>
 
-            <span className="emergency-availability">
-              {contact.availability}
-            </span>
-          </article>
-        ))}
-      </div>
+              <span className="emergency-availability">
+                {contact.availability}
+              </span>
+
+              {contact.location && (
+                <p>Location: {contact.location}</p>
+              )}
+            </article>
+          ))}
+        </div>
+      )}
 
       <div className="emergency-section-heading assistance-heading">
         <h2>Passenger Assistance Guide</h2>

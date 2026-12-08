@@ -1,0 +1,282 @@
+
+.platform-management {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 40px 24px 70px;
+  color: #172b4d;
+}
+
+.platform-management-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.platform-eyebrow {
+  color: #2874ad;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.platform-management-header h1 {
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+.platform-management-header p {
+  color: #718096;
+}
+
+.platform-add-button,
+.platform-form-actions button[type="submit"] {
+  background: #1769aa;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.platform-add-button:hover,
+.platform-form-actions button[type="submit"]:hover {
+  background: #105386;
+}
+
+.platform-success,
+.platform-error {
+  padding: 13px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.platform-success {
+  background: #e7f7ed;
+  color: #187343;
+}
+
+.platform-error {
+  background: #fff0f0;
+  color: #b42318;
+}
+
+.platform-form-section,
+.platform-list-section {
+  background: white;
+  border: 1px solid #e5eaf0;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 28px;
+  box-shadow: 0 5px 20px rgba(20, 40, 70, 0.04);
+}
+
+.platform-form-heading,
+.platform-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.platform-form-heading h2,
+.platform-list-heading h2 {
+  margin: 0 0 7px;
+  font-size: 21px;
+}
+
+.platform-form-heading button {
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.platform-list-heading p {
+  color: #718096;
+  margin: 0;
+  font-size: 14px;
+}
+
+.platform-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.platform-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.platform-form-grid input,
+.platform-form-grid select,
+.platform-form-grid textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #d8e0e9;
+  border-radius: 7px;
+  font: inherit;
+  color: #26364a;
+  background: white;
+  outline: none;
+}
+
+.platform-form-grid input:focus,
+.platform-form-grid select:focus,
+.platform-form-grid textarea:focus {
+  border-color: #2874ad;
+  box-shadow: 0 0 0 3px rgba(40, 116, 173, 0.1);
+}
+
+.platform-full-width {
+  grid-column: 1 / -1;
+}
+
+.platform-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.platform-form-actions button {
+  padding: 11px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.platform-form-actions .platform-cancel-button {
+  background: white;
+  border: 1px solid #d8e0e9;
+  color: #475569;
+}
+
+.platform-form-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.platform-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.platform-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 750px;
+}
+
+.platform-table th {
+  background: #f4f7fb;
+  color: #475569;
+  font-size: 13px;
+  padding: 14px;
+}
+
+.platform-table td {
+  padding: 15px 14px;
+  border-bottom: 1px solid #edf0f4;
+  font-size: 14px;
+}
+
+.platform-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-operational {
+  background: #e6f7ed;
+  color: #187343;
+}
+
+.status-maintenance {
+  background: #fff4df;
+  color: #986000;
+}
+
+.status-closed {
+  background: #ffebeb;
+  color: #b42318;
+}
+
+.status-unknown {
+  background: #edf1f5;
+  color: #526174;
+}
+
+.platform-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.platform-actions button {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.platform-edit-button {
+  background: #e8f2fc;
+  color: #1769aa;
+}
+
+.platform-delete-button {
+  background: #fff0f0;
+  color: #c0392b;
+}
+
+.platform-loading,
+.platform-empty {
+  text-align: center;
+  padding: 35px 15px;
+  color: #718096;
+}
+
+.platform-empty h3 {
+  color: #334155;
+}
+
+@media (max-width: 700px) {
+  .platform-management {
+    padding: 25px 15px 50px;
+  }
+
+  .platform-management-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .platform-management-header h1 {
+    font-size: 26px;
+  }
+
+  .platform-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .platform-full-width {
+    grid-column: auto;
+  }
+
+  .platform-form-section,
+  .platform-list-section {
+    padding: 17px;
+  }
+}

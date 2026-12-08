@@ -1,11 +1,35 @@
 
-import { useState } from 'react';
-import facilities from '../data/facilities';
+import { useEffect, useState } from 'react';
+import API from '../services/api';
 import './Facilities.css';
 
 function Facilities() {
+  const [facilities, setFacilities] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const fetchFacilities = async () => {
+      try {
+        const response = await API.get('/facilities');
+
+        setFacilities(
+          Array.isArray(response.data.data) ? response.data.data : []
+        );
+      } catch (err) {
+        setError(
+          err.response?.data?.message ||
+          'Unable to load facility information.'
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchFacilities();
+  }, []);
 
   const categories = [
     ...new Set(facilities.map((item) => item.category))
@@ -13,8 +37,9 @@ function Facilities() {
 
   const filteredFacilities = facilities.filter((item) => {
     const matchesSearch =
-      item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      item.description.toLowerCase().includes(searchTerm.toLowerCase());
+      (item.name || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (item.description || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (item.location || '').toLowerCase().includes(searchTerm.toLowerCase());
 
     const matchesCategory =
       selectedCategory === 'all' ||
@@ -26,6 +51,21 @@ function Facilities() {
   const handleClear = () => {
     setSearchTerm('');
     setSelectedCategory('all');
+  };
+
+  const getFacilityIcon = (category) => {
+    const value = (category || '').toLowerCase();
+
+    if (value.includes('restroom') || value.includes('toilet')) return '🚻';
+    if (value.includes('waiting')) return '🛋️';
+    if (value.includes('ticket')) return '🎫';
+    if (value.includes('parking')) return '🅿️';
+    if (value.includes('food') || value.includes('restaurant')) return '🍽️';
+    if (value.includes('water')) return '💧';
+    if (value.includes('accessibility')) return '♿';
+    if (value.includes('medical') || value.includes('health')) return '🏥';
+
+    return '🤝';
   };
 
   return (
@@ -84,23 +124,26 @@ function Facilities() {
       </div>
 
       <div className="facilities-grid">
-        {filteredFacilities.length === 0 ? (
+
+        {loading ? (
+          <p className="facilities-empty">
+            Loading facilities...
+          </p>
+        ) : error ? (
+          <p className="facilities-empty">
+            {error}
+          </p>
+        ) : filteredFacilities.length === 0 ? (
           <p className="facilities-empty">
             No facilities found. Try another search.
           </p>
         ) : (
           filteredFacilities.map((facility) => (
-            <article className="facility-card" key={facility.id}>
+            <article className="facility-card" key={facility._id}>
 
               <div className="facility-card-top">
                 <div className="facility-icon">
-                  <span>{facility.icon === 'sofa' ? '🛋️' :
-                    facility.icon === 'bath' ? '🚻' :
-                    facility.icon === 'ticket' ? '🎫' :
-                    facility.icon === 'car' ? '🅿️' :
-                    facility.icon === 'utensils' ? '🍽️' :
-                    facility.icon === 'droplet' ? '💧' :
-                    facility.icon === 'accessibility' ? '♿' : '🤝'}</span>
+                  <span>{getFacilityIcon(facility.category)}</span>
                 </div>
 
                 <span className="facility-category">
@@ -111,17 +154,39 @@ function Facilities() {
               <h2>{facility.name}</h2>
 
               <p className="facility-description">
-                {facility.description}
+                {facility.description || 'No description available.'}
               </p>
 
               <div className="facility-availability">
                 <span>Availability</span>
-                <strong>{facility.availability}</strong>
+                <strong>{facility.availability || 'Unknown'}</strong>
               </div>
+
+              {facility.location && (
+                <div className="facility-availability">
+                  <span>Location</span>
+                  <strong>{facility.location}</strong>
+                </div>
+              )}
+
+              {facility.operatingHours && (
+                <div className="facility-availability">
+                  <span>Operating Hours</span>
+                  <strong>{facility.operatingHours}</strong>
+                </div>
+              )}
+
+              {facility.accessibility && (
+                <div className="facility-availability">
+                  <span>Accessibility</span>
+                  <strong>Accessible</strong>
+                </div>
+              )}
 
             </article>
           ))
         )}
+
       </div>
 
     </section>
@@ -129,3 +194,4 @@ function Facilities() {
 }
 
 export default Facilities;
+

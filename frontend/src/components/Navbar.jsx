@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 function Navbar() {
-  const { isAuthenticated, logout } = useAuth();
+  const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -31,9 +31,16 @@ function Navbar() {
 
         {isAuthenticated ? (
           <>
+            {user?.role === 'admin' && (
+              <li>
+                <Link to="/admin">Admin Dashboard</Link>
+              </li>
+            )}
+
             <li>
               <Link to="/profile">My Account</Link>
             </li>
+
             <li>
               <button
                 type="button"
@@ -56,4 +63,3 @@ function Navbar() {
 }
 
 export default Navbar;
-

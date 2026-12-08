@@ -220,3 +220,21 @@ export const cancelBooking = async (req, res, next) => {
     next(error);
   }
 };
+
+// Get all bookings for the admin dashboard
+export const getAllBookings = async (req, res, next) => {
+  try {
+    const bookings = await Booking.find()
+      .populate('user', 'username email')
+      .populate('train', 'trainNumber trainName source destination')
+      .sort({ createdAt: -1 });
+
+    res.status(200).json({
+      success: true,
+      count: bookings.length,
+      data: bookings
+    });
+  } catch (error) {
+    next(error);
+  }
+};

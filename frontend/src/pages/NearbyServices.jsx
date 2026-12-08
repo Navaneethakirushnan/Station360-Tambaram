@@ -1,11 +1,35 @@
 
-import { useState } from 'react';
-import nearbyServices from '../data/nearbyServices';
+import { useEffect, useState } from 'react';
+import API from '../services/api';
 import './NearbyServices.css';
 
 function NearbyServices() {
+  const [nearbyServices, setNearbyServices] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const fetchNearbyServices = async () => {
+      try {
+        const response = await API.get('/nearby-services');
+
+        setNearbyServices(
+          Array.isArray(response.data.data) ? response.data.data : []
+        );
+      } catch (err) {
+        setError(
+          err.response?.data?.message ||
+          'Unable to load nearby services.'
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchNearbyServices();
+  }, []);
 
   const categories = [
     ...new Set(nearbyServices.map((item) => item.category))
@@ -15,9 +39,10 @@ function NearbyServices() {
     const search = searchTerm.toLowerCase().trim();
 
     const matchesSearch =
-      service.name.toLowerCase().includes(search) ||
-      service.description.toLowerCase().includes(search) ||
-      service.category.toLowerCase().includes(search);
+      (service.name || '').toLowerCase().includes(search) ||
+      (service.description || '').toLowerCase().includes(search) ||
+      (service.category || '').toLowerCase().includes(search) ||
+      (service.address || '').toLowerCase().includes(search);
 
     const matchesCategory =
       selectedCategory === 'all' ||
@@ -44,7 +69,7 @@ function NearbyServices() {
 
       <div className="nearby-summary">
         <div className="nearby-summary-card">
-          <span>Total Service Categories</span>
+          <span>Total Services</span>
           <h2>{nearbyServices.length}</h2>
         </div>
 
@@ -86,13 +111,21 @@ function NearbyServices() {
       </div>
 
       <div className="nearby-grid">
-        {filteredServices.length === 0 ? (
+
+        {loading ? (
+          <p className="nearby-empty">
+            Loading nearby services...
+          </p>
+        ) : error ? (
+          <p className="nearby-empty">{error}</p>
+        ) : filteredServices.length === 0 ? (
           <p className="nearby-empty">
             No services found. Try another search.
           </p>
         ) : (
           filteredServices.map((service) => (
-            <article className="nearby-card" key={service.id}>
+            <article className="nearby-card" key={service._id}>
+
               <div className="nearby-card-top">
                 <span className="nearby-category">
                   {service.category}
@@ -102,7 +135,7 @@ function NearbyServices() {
               <h2>{service.name}</h2>
 
               <p className="nearby-description">
-                {service.description}
+                {service.description || 'No description available.'}
               </p>
 
               <div className="nearby-detail">
@@ -112,19 +145,45 @@ function NearbyServices() {
 
               <div className="nearby-detail">
                 <span>Distance</span>
-                <strong>{service.distance}</strong>
+                <strong>
+                  {service.distanceFromStation || 'Not specified'}
+                </strong>
               </div>
 
               <div className="nearby-detail">
                 <span>Contact</span>
-                <strong>{service.contact}</strong>
+                <strong>
+                  {service.contactNumber || 'Not available'}
+                </strong>
               </div>
+
+              {service.operatingHours && (
+                <div className="nearby-detail">
+                  <span>Operating Hours</span>
+                  <strong>{service.operatingHours}</strong>
+                </div>
+              )}
+
+              {service.locationUrl && (
+                <div className="nearby-detail">
+                  <a
+                    href={service.locationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View Location →
+                  </a>
+                </div>
+              )}
+
             </article>
           ))
         )}
+
       </div>
     </section>
   );
 }
 
 export default NearbyServices;
+

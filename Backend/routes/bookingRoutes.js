@@ -5,26 +5,33 @@ import {
   createBooking,
   getMyBookings,
   getBookingById,
-  cancelBooking
+  cancelBooking,
+  getAllBookings
 } from '../controllers/bookingController.js';
 
-import { protect } from '../middleware/authMiddleware.js';
+import {
+  protect,
+  adminOnly
+} from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
-// All booking routes require passenger authentication
+// All booking routes require authentication
 router.use(protect);
 
-// Create a simulated booking
+// Admin: Get all passenger bookings
+router.get('/admin/all', adminOnly, getAllBookings);
+
+// Passenger: Create a simulated booking
 router.post('/', createBooking);
 
-// Get logged-in passenger's booking history
+// Passenger: Get personal booking history
 router.get('/my-bookings', getMyBookings);
 
-// Get individual booking details
+// Passenger: Get individual booking details
 router.get('/:id', getBookingById);
 
-// Cancel a simulated booking
+// Passenger: Cancel own simulated booking
 router.put('/:id/cancel', cancelBooking);
 
 export default router;

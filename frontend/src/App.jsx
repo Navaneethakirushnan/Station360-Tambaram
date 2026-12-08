@@ -1,6 +1,9 @@
 
 import { Routes, Route } from 'react-router-dom';
 import MyBookings from './pages/MyBookings';
+import BookTicket from './pages/BookTicket';
+import TicketDetails from './pages/TicketDetails';
+
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import FeatureCards from './components/FeatureCards';
@@ -55,6 +58,8 @@ function App() {
         <Route element={<ProtectedRoute />}>
           <Route path="/profile" element={<Profile />} />
           <Route path="/my-bookings" element={<MyBookings />} />
+          <Route path="/book/:trainId" element={<BookTicket />} />
+          <Route path="/my-bookings/:id" element={<TicketDetails />} />
         </Route>
       </Routes>
     </>

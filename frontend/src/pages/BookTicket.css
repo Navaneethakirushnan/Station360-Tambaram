@@ -1,0 +1,255 @@
+
+.booking-page {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 24px;
+  color: #1e293b;
+}
+
+.booking-back-link {
+  display: inline-block;
+  margin-bottom: 28px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.booking-heading {
+  margin-bottom: 28px;
+}
+
+.booking-heading h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+  color: #0f172a;
+}
+
+.booking-heading p {
+  color: #64748b;
+}
+
+.booking-train-summary,
+.booking-form {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 26px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.booking-train-summary h2 {
+  color: #0f172a;
+  margin-bottom: 5px;
+}
+
+.booking-train-summary > p {
+  color: #64748b;
+  margin-bottom: 24px;
+}
+
+.booking-route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.booking-route small {
+  color: #64748b;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.booking-route h3 {
+  margin: 8px 0;
+  color: #0f172a;
+}
+
+.booking-route p {
+  color: #64748b;
+}
+
+.booking-route > span {
+  font-size: 1.8rem;
+  color: #2563eb;
+}
+
+.booking-section {
+  margin-bottom: 30px;
+}
+
+.booking-section h2 {
+  font-size: 1.3rem;
+  color: #0f172a;
+  margin-bottom: 18px;
+}
+
+.booking-section label {
+  display: block;
+  font-weight: 600;
+  margin: 12px 0 7px;
+  color: #334155;
+}
+
+.booking-section input,
+.booking-section select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #ffffff;
+  color: #0f172a;
+  outline: none;
+}
+
+.booking-section input:focus,
+.booking-section select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.booking-section > input {
+  max-width: 350px;
+}
+
+.passenger-heading,
+.passenger-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.passenger-heading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.passenger-heading > span {
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.passenger-card {
+  padding: 20px;
+  margin-bottom: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.passenger-card-heading {
+  margin-bottom: 12px;
+}
+
+.passenger-card-heading h3 {
+  color: #0f172a;
+}
+
+.passenger-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.remove-passenger {
+  border: none;
+  background: transparent;
+  color: #dc2626;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.add-passenger {
+  padding: 11px 16px;
+  border: 1px dashed #2563eb;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.booking-error {
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.booking-disclaimer {
+  padding: 18px;
+  margin-bottom: 22px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 10px;
+  color: #9a3412;
+}
+
+.booking-disclaimer strong {
+  display: block;
+  margin-bottom: 7px;
+}
+
+.booking-disclaimer p {
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.confirm-booking-button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.confirm-booking-button:hover {
+  background: #1e40af;
+}
+
+.confirm-booking-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .booking-page {
+    margin: 20px auto;
+    padding: 16px;
+  }
+
+  .booking-heading h1 {
+    font-size: 1.6rem;
+  }
+
+  .booking-train-summary,
+  .booking-form {
+    padding: 18px;
+  }
+
+  .booking-route {
+    gap: 10px;
+  }
+
+  .booking-route h3 {
+    font-size: 1rem;
+  }
+
+  .passenger-fields {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}

@@ -1,11 +1,12 @@
 
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './Login.css';
 
 function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { login } = useAuth();
 
   const [formData, setFormData] = useState({
@@ -30,7 +31,10 @@ function Login() {
 
     try {
       await login(formData);
-      navigate('/profile');
+
+      const destination = location.state?.from || '/profile';
+
+      navigate(destination, { replace: true });
     } catch (err) {
       setError(
         err.response?.data?.message || 'Unable to log in. Please try again.'

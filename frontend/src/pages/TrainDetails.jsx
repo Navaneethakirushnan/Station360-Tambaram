@@ -1,17 +1,20 @@
 
+
 import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import API from '../services/api';
+import { useAuth } from '../context/AuthContext';
 import './TrainDetails.css';
 
 function TrainDetails() {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
 
   const [selectedTrain, setSelectedTrain] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Fetch selected train from MongoDB
   useEffect(() => {
     const fetchTrain = async () => {
       try {
@@ -27,10 +30,23 @@ function TrainDetails() {
     fetchTrain();
   }, [id]);
 
+  const handleBooking = () => {
+    if (!isAuthenticated) {
+      navigate('/login', {
+        state: { from: `/book/${id}` }
+      });
+      return;
+    }
+
+    navigate(`/book/${id}`);
+  };
+
   if (loading) {
-    return <section className="train-details">
-      <p>Loading train details...</p>
-    </section>;
+    return (
+      <section className="train-details">
+        <p>Loading train details...</p>
+      </section>
+    );
   }
 
   if (error || !selectedTrain) {
@@ -116,7 +132,25 @@ function TrainDetails() {
             <p>Destination · {selectedTrain.arrival}</p>
           </div>
         </div>
+      </div>
 
+      <div className="train-booking-action">
+        <h3>Plan Your Journey</h3>
+        <p>
+          Continue to passenger details and create a simulated journey ticket.
+        </p>
+
+        <button
+          type="button"
+          onClick={handleBooking}
+          className="book-ticket-button"
+        >
+          Book This Train →
+        </button>
+
+        <small>
+          Simulated booking only. Not a real railway reservation.
+        </small>
       </div>
 
     </section>

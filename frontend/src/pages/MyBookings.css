@@ -217,3 +217,37 @@
     flex-direction: column;
   }
 }
+
+.booking-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.view-ticket-button {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 7px;
+  background: #1d4ed8;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.view-ticket-button:hover {
+  background: #1e40af;
+}
+
+@media (max-width: 600px) {
+  .booking-actions {
+    width: 100%;
+  }
+
+  .view-ticket-button,
+  .booking-actions button {
+    text-align: center;
+  }
+}

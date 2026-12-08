@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import API from '../services/api';
 import './MyBookings.css';
@@ -91,77 +92,88 @@ function MyBookings() {
           <div className="empty-bookings">
             <h2>No Journeys Yet</h2>
             <p>You haven't created any bookings yet.</p>
-            <a href="/trains">Explore Trains</a>
+            <Link to="/trains">Explore Trains</Link>
           </div>
         ) : (
           <div className="bookings-list">
-            {bookings.map((booking) => (
-              <article className="booking-card" key={booking._id}>
-                <div className="booking-header">
-                  <div>
-                    <h2>{booking.trainName}</h2>
-                    <p>Train No: {booking.trainNumber}</p>
-                  </div>
+            {bookings.map((booking) => {
+              const status = booking.status || booking.bookingStatus;
 
-                  <span
-                    className={`booking-status ${
-                      booking.bookingStatus === 'Cancelled'
-                        ? 'cancelled'
-                        : 'confirmed'
-                    }`}
-                  >
-                    {booking.bookingStatus}
-                  </span>
-                </div>
+              return (
+                <article className="booking-card" key={booking._id}>
+                  <div className="booking-header">
+                    <div>
+                      <h2>{booking.trainName}</h2>
+                      <p>Train No: {booking.trainNumber}</p>
+                    </div>
 
-                <div className="booking-route">
-                  <div>
-                    <span>From</span>
-                    <strong>{booking.source}</strong>
-                  </div>
-
-                  <div className="booking-route-arrow">→</div>
-
-                  <div>
-                    <span>To</span>
-                    <strong>{booking.destination}</strong>
-                  </div>
-                </div>
-
-                <div className="booking-information">
-                  <p>
-                    <strong>Journey Date:</strong>{' '}
-                    {new Date(booking.journeyDate).toLocaleDateString('en-IN')}
-                  </p>
-
-                  <p>
-                    <strong>Booking Reference:</strong>{' '}
-                    {booking.bookingReference}
-                  </p>
-
-                  <p>
-                    <strong>Passengers:</strong>{' '}
-                    {booking.passengers?.length || 0}
-                  </p>
-                </div>
-
-                <div className="booking-footer">
-                  <span>SIMULATED – NOT VALID FOR TRAVEL</span>
-
-                  {booking.bookingStatus !== 'Cancelled' && (
-                    <button
-                      type="button"
-                      onClick={() => handleCancel(booking._id)}
-                      disabled={cancellingId === booking._id}
+                    <span
+                      className={`booking-status ${
+                        status === 'Cancelled' ? 'cancelled' : 'confirmed'
+                      }`}
                     >
-                      {cancellingId === booking._id
-                        ? 'Cancelling...'
-                        : 'Cancel Booking'}
-                    </button>
-                  )}
-                </div>
-              </article>
-            ))}
+                      {status}
+                    </span>
+                  </div>
+
+                  <div className="booking-route">
+                    <div>
+                      <span>From</span>
+                      <strong>{booking.source}</strong>
+                    </div>
+
+                    <div className="booking-route-arrow">→</div>
+
+                    <div>
+                      <span>To</span>
+                      <strong>{booking.destination}</strong>
+                    </div>
+                  </div>
+
+                  <div className="booking-information">
+                    <p>
+                      <strong>Journey Date:</strong>{' '}
+                      {new Date(booking.journeyDate).toLocaleDateString('en-IN')}
+                    </p>
+
+                    <p>
+                      <strong>Booking Reference:</strong>{' '}
+                      {booking.bookingReference}
+                    </p>
+
+                    <p>
+                      <strong>Passengers:</strong>{' '}
+                      {booking.passengers?.length || 0}
+                    </p>
+                  </div>
+
+                  <div className="booking-footer">
+                    <span>SIMULATED – NOT VALID FOR TRAVEL</span>
+
+                    <div className="booking-actions">
+                      <Link
+                        to={`/my-bookings/${booking._id}`}
+                        className="view-ticket-button"
+                      >
+                        View Ticket
+                      </Link>
+
+                      {status !== 'Cancelled' && (
+                        <button
+                          type="button"
+                          onClick={() => handleCancel(booking._id)}
+                          disabled={cancellingId === booking._id}
+                        >
+                          {cancellingId === booking._id
+                            ? 'Cancelling...'
+                            : 'Cancel Booking'}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         )}
       </div>

@@ -70,4 +70,5 @@ Station360 – Tambaram is an independent personal project developed for educati
 
 ---
 
-**Developed with ❤️ as a personal project.**
+---
+**Developed by Navaneetha Kirushnan D (https://github.com/Navaneethakirushnan)**

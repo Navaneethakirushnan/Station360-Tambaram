@@ -4,112 +4,173 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 50px 20px;
-  background: #f5f7fb;
+  padding: 60px 20px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(37, 99, 235, 0.10), transparent 40%),
+    radial-gradient(ellipse at 85% 85%, rgba(212, 175, 55, 0.09), transparent 35%),
+    linear-gradient(135deg, #f1f5fb, #e8eef8);
 }
 
 .profile-card {
+  position: relative;
   width: 100%;
-  max-width: 500px;
-  padding: 38px;
+  max-width: 510px;
+  padding: 42px;
+  overflow: hidden;
+  box-sizing: border-box;
   background: #ffffff;
-  border-radius: 14px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  box-shadow: 0 20px 55px rgba(15, 35, 75, 0.11);
   text-align: center;
 }
 
+.profile-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, #10264f, #2563eb, #d4af37);
+}
+
 .profile-avatar {
-  width: 76px;
-  height: 76px;
+  width: 88px;
+  height: 88px;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 0 auto 18px;
+  margin: 0 auto 20px;
+  border: 5px solid #eff6ff;
   border-radius: 50%;
-  background: #dbeafe;
-  color: #1d4ed8;
-  font-size: 32px;
-  font-weight: 700;
+  background: linear-gradient(135deg, #10264f, #2563eb);
+  color: #ffffff;
+  font-size: 36px;
+  font-weight: 800;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.20);
 }
 
 .profile-card h1 {
-  margin-bottom: 8px;
-  color: #172554;
+  margin: 0 0 10px;
+  color: #10264f;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
 }
 
 .profile-subtitle {
-  margin-bottom: 28px;
+  margin: 0 0 30px;
   color: #64748b;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.7;
 }
 
 .profile-details {
-  margin-bottom: 24px;
+  margin-bottom: 28px;
+  padding: 5px 20px;
+  border: 1px solid #e8edf5;
+  border-radius: 13px;
+  background: #f8faff;
   text-align: left;
 }
 
 .profile-detail {
   display: flex;
   justify-content: space-between;
-  gap: 15px;
-  padding: 16px 0;
+  align-items: center;
+  gap: 18px;
+  padding: 17px 0;
   border-bottom: 1px solid #e2e8f0;
+}
+
+.profile-detail:last-child {
+  border-bottom: none;
 }
 
 .profile-detail span {
   color: #64748b;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .profile-detail strong {
-  color: #1e293b;
+  color: #172554;
   font-size: 14px;
+  font-weight: 700;
   text-align: right;
   overflow-wrap: anywhere;
 }
 
 .profile-bookings-link {
   display: block;
-  padding: 13px;
-  margin-bottom: 12px;
-  border-radius: 8px;
-  background: #1d4ed8;
+  padding: 15px;
+  margin-bottom: 13px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #10264f, #1d4ed8);
   color: #ffffff;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
   text-decoration: none;
-  transition: background 0.2s ease;
+  box-shadow: 0 7px 18px rgba(29, 78, 216, 0.18);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .profile-bookings-link:hover {
-  background: #1e40af;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 23px rgba(29, 78, 216, 0.27);
 }
 
 .profile-logout {
   width: 100%;
-  padding: 13px;
-  border: 1px solid #dc2626;
-  border-radius: 8px;
-  background: #ffffff;
+  padding: 14px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fffafa;
   color: #dc2626;
-  font-size: 15px;
-  font-weight: 600;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .profile-logout:hover {
+  border-color: #dc2626;
   background: #dc2626;
   color: #ffffff;
 }
 
 @media (max-width: 480px) {
+  .profile-page {
+    min-height: 70vh;
+    padding: 40px 16px;
+  }
+
   .profile-card {
-    padding: 26px 20px;
+    padding: 35px 22px;
+    border-radius: 16px;
+  }
+
+  .profile-card h1 {
+    font-size: 26px;
+  }
+
+  .profile-avatar {
+    width: 78px;
+    height: 78px;
+    font-size: 32px;
+  }
+
+  .profile-details {
+    padding: 5px 15px;
   }
 
   .profile-detail {
+    align-items: flex-start;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
   }
 
   .profile-detail strong {

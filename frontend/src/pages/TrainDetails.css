@@ -1,17 +1,21 @@
 
+
 /* Main Train Details Section */
+
 .train-details {
   max-width: 1100px;
   margin: 50px auto;
   padding: 30px;
-  color: #1E293B;
+  color: #1e293b;
+  box-sizing: border-box;
 }
 
 /* Back Navigation */
+
 .train-details > a {
   display: inline-block;
   margin-bottom: 25px;
-  color: #0284C7;
+  color: #0284c7;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -22,11 +26,12 @@
 }
 
 /* Train Header */
+
 .train-details-header {
-  padding: 30px;
-  background: linear-gradient(120deg, #102A43, #245477);
-  color: #FFFFFF;
-  border-radius: 12px;
+  padding: 32px;
+  background: linear-gradient(120deg, #102a43, #245477);
+  color: #ffffff;
+  border-radius: 16px;
   margin-bottom: 25px;
 }
 
@@ -36,25 +41,26 @@
 }
 
 .train-details-header p {
-  color: #CBD5E1;
+  color: #cbd5e1;
   font-size: 15px;
 }
 
 /* Journey Overview */
+
 .train-details-route {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 20px;
   padding: 30px;
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
   margin-bottom: 25px;
 }
 
 .train-details-route small {
-  color: #64748B;
+  color: #64748b;
   font-weight: 700;
   font-size: 12px;
 }
@@ -62,31 +68,33 @@
 .train-details-route h2 {
   margin: 8px 0;
   font-size: 21px;
-  color: #1E293B;
+  color: #1e293b;
 }
 
 .train-details-route p {
-  color: #0284C7;
+  color: #0284c7;
   font-weight: 600;
 }
 
 .train-details-route > div:nth-child(2) {
-  color: #0284C7;
+  color: #0284c7;
   font-size: 28px;
 }
 
 /* Journey Information */
-.train-details-info {
-  padding: 25px 30px;
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 12px;
+
+.train-details-info,
+.train-details-timeline {
+  padding: 28px 30px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
   margin-bottom: 25px;
 }
 
 .train-details-info h3,
 .train-details-timeline h3 {
-  color: #102A43;
+  color: #102a43;
   font-size: 20px;
   margin-bottom: 20px;
 }
@@ -98,12 +106,6 @@
 }
 
 /* Train Route Timeline */
-.train-details-timeline {
-  padding: 30px;
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 12px;
-}
 
 .train-details-timeline .route-stop {
   display: flex;
@@ -120,7 +122,7 @@
   top: 14px;
   width: 2px;
   height: calc(100% - 14px);
-  background-color: #CBD5E1;
+  background: #cbd5e1;
 }
 
 .train-details-timeline .route-dot {
@@ -128,31 +130,105 @@
   height: 14px;
   min-width: 14px;
   border-radius: 50%;
-  background-color: #0284C7;
+  background: #0284c7;
   margin-top: 3px;
   z-index: 1;
 }
 
 .train-details-timeline .start-dot {
-  background-color: #16A34A;
+  background: #16a34a;
 }
 
 .train-details-timeline .end-dot {
-  background-color: #DC2626;
+  background: #dc2626;
 }
 
 .train-details-timeline h4 {
-  color: #1E293B;
+  color: #1e293b;
   font-size: 15px;
   margin-bottom: 5px;
 }
 
 .train-details-timeline p {
-  color: #64748B;
+  color: #64748b;
   font-size: 13px;
 }
 
-/* Responsive Design */
+/* Premium Booking Action */
+
+.train-booking-action {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+
+  margin-top: 30px;
+  padding: 42px 30px;
+
+  background:
+    radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.18), transparent 35%),
+    linear-gradient(125deg, #102a43, #16466b);
+
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 18px;
+
+  box-shadow: 0 12px 30px rgba(16, 42, 67, 0.12);
+}
+
+.train-booking-action h3 {
+  color: #ffffff;
+  font-size: 27px;
+  font-weight: 800;
+  margin: 0 0 13px;
+}
+
+.train-booking-action p {
+  max-width: 520px;
+  margin: 0 auto 25px;
+
+  color: #cbdbea;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.book-ticket-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 14px 27px;
+
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #ffffff;
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.25);
+
+  transition: all 0.25s ease;
+}
+
+.book-ticket-button:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #0ea5e9, #0369a1);
+  box-shadow: 0 10px 22px rgba(2, 132, 199, 0.3);
+}
+
+.train-booking-action small {
+  display: block;
+  margin-top: 19px;
+
+  color: #a9c0d3;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Responsive */
+
 @media (max-width: 768px) {
   .train-details {
     margin: 25px auto;
@@ -175,5 +251,27 @@
   .train-details-info,
   .train-details-timeline {
     padding: 20px;
+  }
+
+  .train-booking-action {
+    padding: 32px 20px;
+  }
+
+  .train-booking-action h3 {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 450px) {
+  .train-details-route {
+    align-items: flex-start;
+  }
+
+  .train-details-route h2 {
+    overflow-wrap: anywhere;
+  }
+
+  .book-ticket-button {
+    width: 100%;
   }
 }

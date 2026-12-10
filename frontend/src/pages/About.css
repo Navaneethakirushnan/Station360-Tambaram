@@ -1,178 +1,302 @@
 
+/* =========================================
+   STATION360 - ABOUT PAGE
+   Premium Project Profile Design
+========================================= */
+
 .about-page {
-  max-width: 1200px;
-  margin: 45px auto;
-  padding: 0 25px;
-  color: #1E293B;
+  max-width: 1240px;
+  margin: 48px auto;
+  padding: 0 28px 55px;
+  color: #1e293b;
 }
 
+/* HERO SECTION */
+
 .about-hero {
-  padding: 65px 45px;
-  background: linear-gradient(120deg, #102A43, #164E73);
-  border-radius: 14px;
-  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+  padding: 76px 55px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(213, 170, 91, 0.17), transparent 28%),
+    linear-gradient(120deg, #0b2036 0%, #123b5d 60%, #17577b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  color: #ffffff;
+  box-shadow: 0 15px 35px rgba(11, 32, 54, 0.13);
+}
+
+.about-hero::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  right: -90px;
+  bottom: -180px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(255, 255, 255, 0.025),
+    0 0 0 70px rgba(255, 255, 255, 0.02);
+  pointer-events: none;
 }
 
 .about-section-label {
-  color: #7DD3FC;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.7px;
+  display: inline-block;
+  color: #e5c17b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
 }
 
 .about-hero h1 {
-  font-size: 38px;
-  margin: 16px 0;
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+  font-size: clamp(32px, 5vw, 43px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  margin: 18px 0;
 }
 
 .about-hero-description {
-  max-width: 680px;
-  color: #DCEAF4;
-  font-size: 16px;
-  line-height: 1.8;
+  position: relative;
+  z-index: 1;
+  max-width: 690px;
+  color: #d9e8f3;
+  font-size: 15px;
+  line-height: 1.9;
+  margin: 0;
 }
 
 .about-project-type {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 9px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 25px;
-  color: #FFFFFF;
-  font-size: 12px;
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 28px;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.23);
+  border-radius: 30px;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
 }
+
+/* COMMON LABEL */
+
+.about-small-label {
+  display: inline-block;
+  color: #1685d4;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+/* PROJECT INTRODUCTION */
 
 .about-content-section {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 35px;
+  grid-template-columns: 1.5fr 0.9fr;
+  gap: 45px;
   align-items: center;
-  margin: 65px 0;
-}
-
-.about-small-label {
-  color: #0284C7;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
+  margin: 70px 0;
 }
 
 .about-content h2 {
-  color: #102A43;
-  font-size: 27px;
+  color: #102a43;
+  font-size: 28px;
+  font-weight: 800;
   line-height: 1.4;
-  margin: 12px 0 20px;
+  letter-spacing: -0.5px;
+  margin: 13px 0 20px;
 }
 
 .about-content p {
-  color: #64748B;
-  font-size: 14px;
-  line-height: 1.9;
-  margin-bottom: 14px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 2;
+  margin: 0 0 14px;
 }
 
 .about-highlight-card {
-  padding: 35px;
-  background: #F1F7FB;
-  border: 1px solid #DCEAF4;
-  border-radius: 13px;
+  position: relative;
+  overflow: hidden;
+  padding: 38px 30px;
+  background: linear-gradient(145deg, #f0f7fd, #ffffff);
+  border: 1px solid #dceaf4;
+  border-radius: 17px;
   text-align: center;
+  box-shadow: 0 8px 24px rgba(15, 42, 67, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about-highlight-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 28px rgba(15, 42, 67, 0.09);
 }
 
 .about-highlight-icon {
-  font-size: 42px;
-  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 20px;
+  background: #e1f1fd;
+  border: 1px solid #cde5f7;
+  border-radius: 20px;
+  font-size: 38px;
 }
 
 .about-highlight-card h3 {
-  color: #102A43;
-  font-size: 20px;
-  margin-bottom: 12px;
+  color: #102a43;
+  font-size: 19px;
+  font-weight: 800;
+  margin: 0 0 12px;
 }
 
 .about-highlight-card p {
-  color: #64748B;
-  font-size: 14px;
+  color: #64748b;
+  font-size: 13px;
   line-height: 1.8;
+  margin: 0;
 }
+
+/* VISION AND MISSION */
 
 .about-vision-section {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
-  margin-bottom: 65px;
+  margin-bottom: 75px;
 }
 
 .about-vision-card {
-  padding: 30px;
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #e2eaf2;
+  border-radius: 15px;
+  box-shadow: 0 5px 18px rgba(15, 42, 67, 0.04);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.about-vision-card:hover {
+  transform: translateY(-4px);
+  border-color: #b9d8f0;
+}
+
+.about-vision-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(#1685d4, #e2b968);
 }
 
 .about-vision-card h2 {
-  color: #102A43;
+  color: #102a43;
   font-size: 21px;
+  font-weight: 800;
+  line-height: 1.5;
   margin: 14px 0;
 }
 
 .about-vision-card p {
-  color: #64748B;
-  font-size: 14px;
-  line-height: 1.8;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0;
 }
 
-.about-objectives-section,
-.about-technology-section {
-  margin-bottom: 65px;
-}
+/* SECTION HEADINGS */
 
 .about-section-heading {
-  margin-bottom: 25px;
+  margin-bottom: 27px;
 }
 
 .about-section-heading h2 {
-  color: #102A43;
-  font-size: 26px;
+  color: #102a43;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
   margin: 10px 0;
 }
 
 .about-section-heading p {
-  color: #64748B;
-  font-size: 14px;
-  line-height: 1.7;
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* PROJECT OBJECTIVES */
+
+.about-objectives-section,
+.about-technology-section {
+  margin-bottom: 75px;
 }
 
 .about-objectives-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
 }
 
 .about-objective-card {
-  padding: 24px;
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 11px;
+  position: relative;
+  padding: 25px 22px;
+  background: #ffffff;
+  border: 1px solid #e3eaf2;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(15, 42, 67, 0.035);
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.about-objective-card:hover {
+  transform: translateY(-5px);
+  border-color: #b9d8f0;
+  box-shadow: 0 12px 24px rgba(15, 42, 67, 0.075);
 }
 
 .about-objective-card > span {
-  color: #0284C7;
-  font-size: 13px;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #eaf5fd;
+  border: 1px solid #d7eafa;
+  border-radius: 11px;
+  color: #087bc1;
+  font-size: 12px;
+  font-weight: 800;
 }
 
 .about-objective-card h3 {
-  color: #102A43;
-  font-size: 16px;
-  margin: 16px 0 10px;
+  color: #102a43;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.5;
+  margin: 17px 0 10px;
 }
 
 .about-objective-card p {
-  color: #64748B;
-  font-size: 13px;
+  color: #718096;
+  font-size: 12px;
   line-height: 1.8;
+  margin: 0;
 }
+
+/* TECHNOLOGY STACK */
 
 .about-technology-grid {
   display: flex;
@@ -181,64 +305,90 @@
 }
 
 .about-technology-grid span {
-  padding: 12px 18px;
-  background: #E0F2FE;
-  border: 1px solid #BAE6FD;
-  border-radius: 7px;
-  color: #075985;
-  font-size: 13px;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 19px;
+  background: linear-gradient(145deg, #f0f7fd, #e7f2fb);
+  border: 1px solid #d4e7f5;
+  border-radius: 9px;
+  color: #145b88;
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
+.about-technology-grid span:hover {
+  transform: translateY(-3px);
+  background: #dceefa;
+}
+
+/* INDEPENDENCE NOTICE */
+
 .about-independence-note {
-  padding: 25px;
+  position: relative;
+  padding: 27px 30px;
   margin-bottom: 40px;
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
-  border-radius: 10px;
+  background: #f7f9fc;
+  border: 1px solid #e1e8f0;
+  border-left: 4px solid #d2a95f;
+  border-radius: 12px;
 }
 
 .about-independence-note h3 {
-  color: #102A43;
+  color: #102a43;
   font-size: 16px;
-  margin-bottom: 10px;
+  font-weight: 800;
+  margin: 0 0 10px;
 }
 
 .about-independence-note p {
-  color: #64748B;
-  font-size: 13px;
-  line-height: 1.8;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 0;
 }
 
-@media (max-width: 900px) {
+/* TABLET */
+
+@media (max-width: 950px) {
   .about-objectives-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-content-section {
+    gap: 28px;
   }
 }
+
+/* MOBILE */
 
 @media (max-width: 650px) {
   .about-page {
     margin: 30px auto;
-    padding: 0 16px;
+    padding: 0 16px 40px;
   }
 
   .about-hero {
-    padding: 42px 25px;
+    padding: 45px 25px;
+    border-radius: 16px;
   }
 
   .about-hero h1 {
-    font-size: 29px;
+    font-size: 30px;
   }
 
   .about-hero-description {
-    font-size: 14px;
+    font-size: 13px;
   }
 
-  .about-content-section,
-  .about-vision-section {
+  .about-project-type {
+    font-size: 10px;
+  }
+
+  .about-content-section {
     grid-template-columns: 1fr;
-    gap: 20px;
-    margin: 40px 0;
+    gap: 25px;
+    margin: 43px 0;
   }
 
   .about-content h2,
@@ -246,12 +396,52 @@
     font-size: 23px;
   }
 
-  .about-objectives-grid {
+  .about-content p {
+    font-size: 12px;
+  }
+
+  .about-highlight-card {
+    padding: 30px 22px;
+  }
+
+  .about-vision-section {
     grid-template-columns: 1fr;
+    gap: 15px;
+    margin-bottom: 50px;
+  }
+
+  .about-vision-card {
+    padding: 25px;
+  }
+
+  .about-vision-card h2 {
+    font-size: 19px;
   }
 
   .about-objectives-section,
   .about-technology-section {
-    margin-bottom: 45px;
+    margin-bottom: 50px;
+  }
+
+  .about-objectives-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .about-objective-card {
+    padding: 22px;
+  }
+
+  .about-technology-grid {
+    gap: 9px;
+  }
+
+  .about-technology-grid span {
+    padding: 10px 14px;
+    font-size: 11px;
+  }
+
+  .about-independence-note {
+    padding: 22px;
   }
 }

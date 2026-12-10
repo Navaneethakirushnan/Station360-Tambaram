@@ -1,32 +1,51 @@
-/* Main Navbar */
+
+/* =========================================
+   STATION360 - PREMIUM NAVBAR
+========================================= */
+
 .site-navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 18px 7%;
-  background-color: #102A43;
-  color: #FFFFFF;
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 1000;
-  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
   width: 100%;
+  padding: 16px 5%;
+
+  background: rgba(8, 25, 48, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.16);
+
+  box-sizing: border-box;
 }
 
 /* Logo */
+
 .site-navbar .logo a {
-  color: #FFFFFF;
-  font-size: 24px;
-  font-weight: 700;
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
   text-decoration: none;
   white-space: nowrap;
 }
 
-/* Navigation Links */
+
+/* Navigation */
+
 .site-navbar .navbar-links {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 5px;
+
   list-style: none;
   margin: 0;
   padding: 0;
@@ -37,48 +56,74 @@
 }
 
 .site-navbar .navbar-links li a {
-  color: #FFFFFF;
+  position: relative;
+  display: block;
+
+  padding: 10px 11px;
+
+  color: #d5e2f0;
+  font-size: 13px;
+  font-weight: 550;
+
   text-decoration: none;
-  font-size: 14px;
-  font-weight: 500;
-  transition: color 0.2s ease;
   white-space: nowrap;
+
+  border-radius: 8px;
+  transition: all 0.25s ease;
 }
 
 .site-navbar .navbar-links li a:hover {
-  color: #38BDF8;
+  color: #ffffff;
+  background: rgba(56, 189, 248, 0.13);
 }
 
-/* Logout Button */
+/* Active navigation link */
+
+.site-navbar .navbar-links li a.active {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+}
+
+/* Logout */
+
 .site-navbar .nav-logout {
-  padding: 8px 14px;
-  border: 1px solid #38BDF8;
-  border-radius: 6px;
-  background: transparent;
-  color: #FFFFFF;
-  font-size: 14px;
-  font-weight: 500;
+  padding: 9px 16px;
+
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  border-radius: 8px;
+
+  background: rgba(248, 113, 113, 0.08);
+  color: #fca5a5;
+
+  font-size: 13px;
+  font-weight: 600;
+
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.25s ease;
 }
 
 .site-navbar .nav-logout:hover {
-  background: #38BDF8;
-  color: #102A43;
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #ffffff;
 }
 
-/* Mobile Menu Button */
+/* Mobile menu toggle */
+
 .site-navbar .navbar-menu-toggle {
   display: none;
   flex-direction: column;
   justify-content: center;
   gap: 5px;
+
   width: 42px;
   height: 42px;
-  padding: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 6px;
-  background: transparent;
+  padding: 9px;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.06);
   cursor: pointer;
 }
 
@@ -86,16 +131,18 @@
   display: block;
   width: 100%;
   height: 2px;
-  background: #FFFFFF;
-  border-radius: 2px;
+
+  background: #ffffff;
+  border-radius: 5px;
 }
 
-/* Tablet and Mobile */
+/* Tablet and mobile */
+
 @media (max-width: 1100px) {
   .site-navbar {
     flex-direction: column;
     align-items: stretch;
-    padding: 16px 5%;
+    padding: 15px 5%;
   }
 
   .site-navbar .navbar-header {
@@ -113,47 +160,43 @@
     display: none;
     width: 100%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0;
-    padding-top: 14px;
+    gap: 5px;
+
+    padding-top: 15px;
   }
 
   .site-navbar .navbar-links.menu-open {
     display: grid;
   }
 
-  .site-navbar .navbar-links li {
-    min-width: 0;
-  }
-
   .site-navbar .navbar-links li a {
-    display: block;
-    padding: 12px 8px;
+    padding: 12px;
     white-space: normal;
     overflow-wrap: anywhere;
   }
 
   .site-navbar .nav-logout {
-    margin: 8px;
+    margin: 5px;
   }
 }
 
-/* Small Mobile */
+/* Small mobile */
+
 @media (max-width: 480px) {
   .site-navbar {
-    padding: 14px 5%;
+    padding: 13px 5%;
   }
 
   .site-navbar .logo a {
-    font-size: 22px;
+    font-size: 23px;
   }
 
   .site-navbar .navbar-links {
-    grid-template-columns: 1fr 1fr;
-    gap: 2px;
+    gap: 4px;
   }
 
   .site-navbar .navbar-links li a {
-    font-size: 13px;
-    padding: 12px 6px;
+    padding: 11px 8px;
+    font-size: 12px;
   }
 }

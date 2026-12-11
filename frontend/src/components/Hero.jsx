@@ -1,10 +1,10 @@
 
+
 import './Hero.css';
 
 function Hero() {
   return (
     <section className="hero" id="home">
-
       <div className="hero-content">
 
         <p className="hero-tagline">
@@ -18,23 +18,47 @@ function Hero() {
 
         <p className="hero-description">
           Explore train information, station facilities,
-          platforms, routes and passenger services —
+          platforms, routes and passenger services-
           all in one place.
         </p>
 
-        <div className="hero-search">
-          <input
-            type="text"
-            placeholder="Search trains or destinations..."
-          />
+        <div className="hero-highlights">
 
-          <button type="button">
-            Search
-          </button>
+          <div className="hero-highlights-heading">
+            <span className="hero-highlights-line"></span>
+            <span>TAMBARAM RAILWAYS</span>
+          </div>
+
+          <h2>
+            One Station. <span>Every Connection.</span>
+          </h2>
+
+          <div className="hero-highlight-grid">
+
+            <div className="hero-highlight-item">
+              <span className="hero-highlight-icon">🚆</span>
+              <span>Train Information</span>
+            </div>
+
+            <div className="hero-highlight-item">
+              <span className="hero-highlight-icon">📍</span>
+              <span>Platform Guide</span>
+            </div>
+
+            <div className="hero-highlight-item">
+              <span className="hero-highlight-icon">🏢</span>
+              <span>Station Facilities</span>
+            </div>
+
+            <div className="hero-highlight-item">
+              <span className="hero-highlight-icon">🛤️</span>
+              <span>Routes & Connectivity</span>
+            </div>
+
+          </div>
         </div>
 
       </div>
-
     </section>
   );
 }

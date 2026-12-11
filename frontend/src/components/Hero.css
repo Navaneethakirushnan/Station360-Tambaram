@@ -6,7 +6,7 @@
   min-height: 570px;
   display: flex;
   align-items: center;
-  padding: 90px 7%;
+  padding: 75px 7%;
   box-sizing: border-box;
   overflow: hidden;
 
@@ -23,7 +23,6 @@
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-
   color: #ffffff;
 }
 
@@ -35,8 +34,6 @@
   min-width: 0;
 }
 
-/* Tagline */
-
 .hero-tagline {
   color: #60C8F5;
   font-size: 13px;
@@ -45,8 +42,6 @@
   line-height: 1.7;
   margin-bottom: 24px;
 }
-
-/* Main Heading */
 
 .hero h1 {
   max-width: 850px;
@@ -62,65 +57,98 @@
   color: #42BDF2;
 }
 
-/* Description */
-
 .hero-description {
   max-width: 650px;
   color: #E0EAF3;
   font-size: 17px;
   line-height: 1.85;
-  margin-bottom: 36px;
+  margin-bottom: 30px;
   overflow-wrap: break-word;
 }
 
-/* Search Bar */
+/* Tambaram Railway Highlights */
 
-.hero-search {
-  display: flex;
+.hero-highlights {
   width: 100%;
-  max-width: 610px;
+  max-width: 650px;
   box-sizing: border-box;
-  background: #ffffff;
-  padding: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 12px;
-  gap: 8px;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
-}
+  padding: 10px 0;
 
-.hero-search input {
-  flex: 1;
-  min-width: 0;
-  width: 100%;
-  box-sizing: border-box;
-  border: none;
-  outline: none;
   background: transparent;
-  padding: 15px;
-  font-size: 15px;
-  color: #172B40;
-}
-
-.hero-search input::placeholder {
-  color: #8492A1;
-}
-
-.hero-search button {
-  flex-shrink: 0;
   border: none;
-  background: #087DB8;
-  color: #ffffff;
-  padding: 14px 28px;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.25s ease, transform 0.25s ease;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
-.hero-search button:hover {
-  background: #056697;
-  transform: translateY(-1px);
+.hero-highlights-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #60C8F5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.hero-highlights-line {
+  width: 24px;
+  height: 2px;
+  background: #42BDF2;
+  border-radius: 5px;
+}
+
+.hero-highlights h2 {
+  color: #ffffff;
+  font-size: clamp(20px, 2.3vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.35;
+  margin: 0 0 19px;
+}
+
+.hero-highlights h2 span {
+  color: #42BDF2;
+}
+
+/* Highlight Grid */
+
+.hero-highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+}
+
+.hero-highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+
+  color: #F0F5FA;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.hero-highlight-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+
+  background: rgba(66, 189, 242, 0.16);
+  border: 1px solid rgba(96, 200, 245, 0.3);
+
+  font-size: 16px;
 }
 
 /* Tablet */
@@ -128,7 +156,7 @@
 @media (max-width: 1024px) {
   .hero {
     min-height: 540px;
-    padding: 75px 6%;
+    padding: 70px 6%;
     background-position: center;
   }
 
@@ -141,8 +169,8 @@
 
 @media (max-width: 600px) {
   .hero {
-    min-height: 520px;
-    padding: 65px 6%;
+    min-height: 560px;
+    padding: 60px 6%;
     background-position: 58% center;
   }
 
@@ -162,22 +190,31 @@
   .hero-description {
     font-size: 15px;
     line-height: 1.75;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
   }
 
-  .hero-search {
-    flex-direction: column;
-    max-width: 100%;
+  .hero-highlights {
+    padding: 8px 0;
+  }
+
+  .hero-highlights h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+
+  .hero-highlight-grid {
+    gap: 12px 10px;
+  }
+
+  .hero-highlight-item {
+    font-size: 11px;
     gap: 7px;
   }
 
-  .hero-search input {
-    padding: 14px 12px;
-  }
-
-  .hero-search button {
-    width: 100%;
-    padding: 14px;
+  .hero-highlight-icon {
+    width: 29px;
+    height: 29px;
+    font-size: 14px;
   }
 }
 
@@ -185,7 +222,7 @@
 
 @media (max-width: 360px) {
   .hero {
-    min-height: 500px;
+    min-height: 550px;
     padding: 50px 5%;
   }
 
@@ -197,4 +234,9 @@
     font-size: 10px;
     letter-spacing: 1px;
   }
+
+  .hero-highlight-item {
+    font-size: 10px;
+  }
 }
+

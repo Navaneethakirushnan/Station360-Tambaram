@@ -27,18 +27,38 @@ function Navbar() {
           </Link>
         </div>
 
-        <button
-          type="button"
-          className="navbar-menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={menuOpen}
-          aria-controls="navbar-links"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+        <div className="navbar-actions">
+          {isAuthenticated ? (
+            <button
+              type="button"
+              className="nav-login"
+              onClick={() => navigate('/profile')}
+            >
+              My Account
+            </button>
+          ) : (
+            <Link
+              to="/login"
+              className="nav-login"
+              onClick={closeMenu}
+            >
+              Login
+            </Link>
+          )}
+
+          <button
+            type="button"
+            className="navbar-menu-toggle"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            aria-controls="navbar-links"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </div>
 
       <ul
@@ -82,10 +102,9 @@ function Navbar() {
             </li>
           </>
         ) : (
-          <>
-            <li><Link to="/login" onClick={closeMenu}>Login</Link></li>
-            <li><Link to="/register" onClick={closeMenu}>Register</Link></li>
-          </>
+          <li>
+            <Link to="/register" onClick={closeMenu}>Register</Link>
+          </li>
         )}
       </ul>
     </nav>

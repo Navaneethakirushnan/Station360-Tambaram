@@ -254,6 +254,6 @@
 /* Desktop: Add spacing between logo and Login button */
 @media (min-width: 1101px) {
   .navbar-header {
-    column-gap: 20px;
+    column-gap: 32px;
   }
 }
